@@ -166,6 +166,12 @@ function parseLineToNode(raw: string): MindNode {
   };
 }
 
+function formatOpmlDate(updatedAt: string | number | Date): string {
+  const date = new Date(updatedAt);
+  if (Number.isNaN(date.getTime())) return new Date(0).toUTCString();
+  return date.toUTCString();
+}
+
 export function documentToOpml(doc: MindDocument): string {
   const renderOutline = (node: MindNode, indent: string): string => {
     const attrs = [`text="${escapeXml(node.text)}"`];
@@ -186,7 +192,7 @@ export function documentToOpml(doc: MindDocument): string {
     '<opml version="2.0">',
     '  <head>',
     `    <title>${escapeXml(doc.title)}</title>`,
-    `    <dateModified>${new Date(doc.updatedAt).toUTCString()}</dateModified>`,
+    `    <dateModified>${formatOpmlDate(doc.updatedAt)}</dateModified>`,
     '  </head>',
     '  <body>',
     renderOutline(doc.root, '    '),
