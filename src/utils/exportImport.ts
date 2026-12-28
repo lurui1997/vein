@@ -150,7 +150,7 @@ function parseLineToNode(raw: string): MindNode {
 
   const tags: string[] = [];
   text = text
-    .replace(/\s#([^\s#]+)/g, (_, tag) => {
+    .replace(/(^|\s)#([^\s#]+)/g, (_, _prefix, tag) => {
       tags.push(tag);
       return '';
     })
