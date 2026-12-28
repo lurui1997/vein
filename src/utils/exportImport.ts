@@ -20,7 +20,7 @@ function escapeXml(str: string): string {
 
 export function nodeToMarkdown(root: MindNode): string {
   const lines: string[] = [];
-  lines.push(`# ${root.text || '未命名思维导图'}`);
+  lines.push(`# ${(root.text || '未命名思维导图').replace(/\r?\n/g, ' ')}`);
   if (root.note?.trim()) {
     lines.push(`> ${root.note.trim().replace(/\n/g, '\n> ')}`);
   }
@@ -35,7 +35,7 @@ export function nodeToMarkdown(root: MindNode): string {
       node.tags && node.tags.length > 0
         ? ` ${node.tags.map((t) => `#${t}`).join(' ')}`
         : '';
-    lines.push(`${indent}- ${check}${prio}${node.text}${tags}`);
+    lines.push(`${indent}- ${check}${prio}${node.text.replace(/\r?\n/g, ' ')}${tags}`);
     if (node.note?.trim()) {
       for (const noteLine of node.note.trim().split('\n')) {
         lines.push(`${indent}  > ${noteLine}`);
