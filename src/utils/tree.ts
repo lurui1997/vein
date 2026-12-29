@@ -323,7 +323,8 @@ export function searchNodes(
   const walk = (node: MindNode, trail: string[]) => {
     const matchText = node.text.toLowerCase().includes(q);
     const matchNote = node.note?.toLowerCase().includes(q);
-    const matchTag = node.tags?.some((t) => t.toLowerCase().includes(q));
+    const tagQuery = q.startsWith('#') && q.length > 1 ? q.slice(1) : q;
+    const matchTag = node.tags?.some((t) => t.toLowerCase().includes(tagQuery));
     if (matchText || matchNote || matchTag) {
       results.push({ node, path: trail });
     }
