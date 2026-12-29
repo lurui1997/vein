@@ -1,0 +1,26 @@
+import type { MindDocument } from '../types/mindmap';
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** Validate the tree structure required to clone and render an imported backup. */
+export function isImportableDocument(value: unknown): value is MindDocument {
+  if (!isRecord(value) || !isRecord(value.root)) return false;
+  const pending: unknown[] = [value.root];
+  while (pending.length > 0) {
+    const node = pending.pop();
+    if (!isRecord(node) || typeof node.text !== 'string' || !Array.isArray(node.children)) {
+      return false;
+    }
+    if (node.note != null && typeof node.note !== 'string') return false;
+    if (
+      node.tags != null &&
+      (!Array.isArray(node.tags) || !node.tags.every((tag) => typeof tag === 'string'))
+    ) {
+      return false;
+    }
+    for (const child of node.children) pending.push(child);
+  }
+  return true;
+}
