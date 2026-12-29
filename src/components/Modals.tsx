@@ -21,6 +21,7 @@ import {
   renderDocumentToSvg,
 } from '../utils/exportImport';
 import { searchNodes } from '../utils/tree';
+import { isImportableDocument } from '../utils/importValidation';
 
 /* ============================================================================
    1. COMMAND PALETTE & NODE SEARCH (Cmd/Ctrl + K)
@@ -249,18 +250,21 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({
     const reader = new FileReader();
     reader.onload = () => {
       const text = String(reader.result ?? '');
-      if (file.name.endsWith('.json')) {
+      if (file.name.toLowerCase().endsWith('.json')) {
+        let parsed: unknown;
         try {
-          const parsed = JSON.parse(text) as MindDocument;
-          if (parsed && parsed.root && parsed.root.text) {
-            onImportJsonDoc(parsed);
-            onClose();
-            return;
-          }
+          parsed = JSON.parse(text);
         } catch {
           onNotify('JSON 文件格式无效');
           return;
         }
+        if (!isImportableDocument(parsed)) {
+          onNotify('JSON 备份缺少有效的思维导图节点结构');
+          return;
+        }
+        onImportJsonDoc(parsed);
+        onClose();
+        return;
       }
       const title = file.name.replace(/\.(md|markdown|txt)$/i, '');
       const root = markdownToNode(text, title);
