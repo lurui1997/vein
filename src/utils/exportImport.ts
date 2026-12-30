@@ -18,6 +18,13 @@ function escapeXml(str: string): string {
     .replace(/'/g, '&apos;');
 }
 
+function escapeXmlAttribute(str: string): string {
+  return escapeXml(str)
+    .replace(/\t/g, '&#9;')
+    .replace(/\n/g, '&#10;')
+    .replace(/\r/g, '&#13;');
+}
+
 export function nodeToMarkdown(root: MindNode): string {
   const lines: string[] = [];
   lines.push(`# ${(root.text || '未命名思维导图').replace(/\r?\n/g, ' ')}`);
@@ -174,9 +181,9 @@ function formatOpmlDate(updatedAt: string | number | Date): string {
 
 export function documentToOpml(doc: MindDocument): string {
   const renderOutline = (node: MindNode, indent: string): string => {
-    const attrs = [`text="${escapeXml(node.text)}"`];
+    const attrs = [`text="${escapeXmlAttribute(node.text)}"`];
     if (node.note?.trim()) {
-      attrs.push(`_note="${escapeXml(node.note.trim())}"`);
+      attrs.push(`_note="${escapeXmlAttribute(node.note.trim())}"`);
     }
     if (node.children.length === 0) {
       return `${indent}<outline ${attrs.join(' ')} />`;
