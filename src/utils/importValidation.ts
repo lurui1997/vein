@@ -15,6 +15,15 @@ export function isImportableDocument(value: unknown): value is MindDocument {
     }
     if (node.note != null && typeof node.note !== 'string') return false;
     if (
+      node.priority != null &&
+      (typeof node.priority !== 'number' ||
+        !Number.isInteger(node.priority) ||
+        node.priority < 1 ||
+        node.priority > 5)
+    ) {
+      return false;
+    }
+    if (
       node.tags != null &&
       (!Array.isArray(node.tags) || !node.tags.every((tag) => typeof tag === 'string'))
     ) {

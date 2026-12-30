@@ -24,3 +24,16 @@ test('rejects malformed documents and nested nodes', () => {
     assert.equal(isImportableDocument(value), false);
   }
 });
+
+test('accepts supported priorities and rejects priorities that break marker rendering', () => {
+  const doc = (priority: unknown) => ({
+    title: 'Backup',
+    root: { id: 'r', text: 'Root', children: [{ id: 'a', text: 'Child', children: [], priority }] }
+  });
+  for (const priority of [undefined, null, 1, 2, 3, 4, 5]) {
+    assert.equal(isImportableDocument(doc(priority)), true);
+  }
+  for (const priority of [0, 6, -1, 1.5, '1', true, {}, []]) {
+    assert.equal(isImportableDocument(doc(priority)), false);
+  }
+});
