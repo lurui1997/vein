@@ -117,7 +117,8 @@ export function addSiblingNode(
   position: 'before' | 'after' = 'after'
 ): MindNode {
   const info = findNodeWithParent(root, targetId);
-  if (!info || !info.parent) {
+  if (!info) return root;
+  if (!info.parent) {
     // Target is root: add as child instead
     return addChildNode(root, root.id, newNode);
   }
