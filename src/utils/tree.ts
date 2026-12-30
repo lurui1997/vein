@@ -180,7 +180,10 @@ export function outdentNode(
   const grandInfo = findNodeWithParent(root, info.parent.id);
   if (!grandInfo || !grandInfo.parent) return root;
 
-  const movingNode = info.node;
+  const movingNode =
+    grandInfo.parent.id === root.id && grandInfo.node.side
+      ? { ...info.node, side: grandInfo.node.side }
+      : info.node;
   const withoutNode = updateNode(root, info.parent.id, (p) => ({
     ...p,
     children: p.children.filter((c) => c.id !== targetId),
