@@ -258,9 +258,9 @@ export function renderDocumentToSvg(
     .map((edge) => {
       const spec = buildEdgePath(edge, doc.curveStyle, doc.layout);
       if (spec.filled) {
-        return `<path d="${spec.d}" fill="${edge.color}" />`;
+        return `<path d="${spec.d}" fill="${escapeXml(edge.color)}" />`;
       }
-      return `<path d="${spec.d}" fill="none" stroke="${edge.color}" stroke-width="${spec.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" />`;
+      return `<path d="${spec.d}" fill="none" stroke="${escapeXml(edge.color)}" stroke-width="${spec.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" />`;
     })
     .join('\n    ');
 
@@ -295,8 +295,8 @@ export function renderDocumentToSvg(
 
       const shapeEl =
         shape === 'underline' && !style.fill && depth >= 2
-          ? `<line x1="${x}" y1="${y + height - 2}" x2="${x + width}" y2="${y + height - 2}" stroke="${branchColor}" stroke-width="1.8" stroke-linecap="round" />`
-          : `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}" />`;
+          ? `<line x1="${x}" y1="${y + height - 2}" x2="${x + width}" y2="${y + height - 2}" stroke="${escapeXml(branchColor)}" stroke-width="1.8" stroke-linecap="round" />`
+          : `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${rx}" fill="${escapeXml(String(fill))}" stroke="${escapeXml(String(stroke))}" stroke-width="${strokeW}" />`;
 
       const fontSize = depth === 0 ? 18 : depth === 1 ? 14.5 : 13.5;
       const fontWeight =
@@ -326,7 +326,7 @@ export function renderDocumentToSvg(
       const textEl = lines
         .map(
           (line, idx) =>
-            `<text x="${x + textOffsetX}" y="${startY + idx * lineHeight}" text-anchor="${textAnchor}" font-size="${fontSize}" font-weight="${fontWeight}" fill="${textColor}" ${
+            `<text x="${x + textOffsetX}" y="${startY + idx * lineHeight}" text-anchor="${textAnchor}" font-size="${fontSize}" font-weight="${fontWeight}" fill="${escapeXml(String(textColor))}" ${
               node.checked === true ? 'text-decoration="line-through" opacity="0.6"' : ''
             }>${escapeXml(line)}</text>`
         )
@@ -338,7 +338,7 @@ export function renderDocumentToSvg(
 
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${vbW}" height="${vbH}" viewBox="${vbX} ${vbY} ${vbW} ${vbH}" style="font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">`,
-    `  <rect x="${vbX}" y="${vbY}" width="${vbW}" height="${vbH}" fill="${theme.canvasBg}" />`,
+    `  <rect x="${vbX}" y="${vbY}" width="${vbW}" height="${vbH}" fill="${escapeXml(theme.canvasBg)}" />`,
     '  <g class="edges">',
     `    ${edgeSvg}`,
     '  </g>',
