@@ -31,6 +31,19 @@ export function isImportableDocument(value: unknown): value is MindDocument {
       return false;
     }
     if (node.link != null && typeof node.link !== 'string') return false;
+    if (node.id != null && typeof node.id !== 'string') return false;
+    if (node.checked != null && typeof node.checked !== 'boolean') return false;
+    if (node.collapsed != null && typeof node.collapsed !== 'boolean') return false;
+    if (node.side != null && node.side !== 'left' && node.side !== 'right') return false;
+    if (node.progress != null && ![0, 25, 50, 75, 100].includes(node.progress as number)) return false;
+    if (
+      node.icon != null &&
+      !['star', 'flag', 'bulb', 'fire', 'heart', 'warning', 'bookmark', 'rocket', 'question', 'check'].includes(
+        node.icon as string
+      )
+    ) {
+      return false;
+    }
     if (node.style != null) {
       if (!isRecord(node.style)) return false;
       for (const key of ['fill', 'textColor', 'borderColor', 'branchColor']) {
