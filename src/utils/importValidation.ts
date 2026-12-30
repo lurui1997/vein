@@ -29,6 +29,25 @@ export function isImportableDocument(value: unknown): value is MindDocument {
     ) {
       return false;
     }
+    if (node.link != null && typeof node.link !== 'string') return false;
+    if (node.style != null) {
+      if (!isRecord(node.style)) return false;
+      for (const key of ['fill', 'textColor', 'borderColor', 'branchColor']) {
+        if (node.style[key] != null && typeof node.style[key] !== 'string') return false;
+      }
+      if (
+        node.style.shape != null &&
+        !['rounded', 'pill', 'underline', 'rect'].includes(node.style.shape as string)
+      ) {
+        return false;
+      }
+      if (
+        node.style.fontWeight != null &&
+        !['normal', 'medium', 'bold'].includes(node.style.fontWeight as string)
+      ) {
+        return false;
+      }
+    }
     for (const child of node.children) pending.push(child);
   }
   return true;

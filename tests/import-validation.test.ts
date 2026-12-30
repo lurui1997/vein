@@ -37,3 +37,25 @@ test('accepts supported priorities and rejects priorities that break marker rend
     assert.equal(isImportableDocument(doc(priority)), false);
   }
 });
+
+test('validates imported node links and visual style overrides', () => {
+  const doc = (extra: Record<string, unknown>) => ({
+    title: 'Backup',
+    root: { id: 'r', text: 'Root', children: [{ id: 'a', text: 'Child', children: [], ...extra }] }
+  });
+  assert.equal(isImportableDocument(doc({
+    link: 'https://example.com',
+    style: { fill: '#fff', textColor: '#000', shape: 'rounded', fontWeight: 'bold' }
+  })), true);
+  assert.equal(isImportableDocument(doc({ style: {} })), true);
+  for (const extra of [
+    { link: {} },
+    { style: 'red' },
+    { style: [] },
+    { style: { fill: {} } },
+    { style: { shape: 'unknown' } },
+    { style: { fontWeight: 700 } }
+  ]) {
+    assert.equal(isImportableDocument(doc(extra)), false);
+  }
+});
