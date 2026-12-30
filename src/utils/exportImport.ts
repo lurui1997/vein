@@ -75,6 +75,7 @@ export function markdownToNode(markdown: string, fallbackTitle = '导入的思�
 
   const stack: StackItem[] = [{ level: -1, node: root }];
   let hasRootHeading = false;
+  let sectionLevel = 0;
 
   for (const rawLine of rawLines) {
     const trimmed = rawLine.trim();
@@ -107,6 +108,7 @@ export function markdownToNode(markdown: string, fallbackTitle = '导入的思�
       }
       stack[stack.length - 1].node.children.push(newNode);
       stack.push({ level, node: newNode });
+      sectionLevel = level;
       continue;
     }
 
@@ -114,7 +116,7 @@ export function markdownToNode(markdown: string, fallbackTitle = '导入的思�
     const listMatch = rawLine.match(/^(\s*)(?:[-*+]|\d+\.)\s+(.+)$/);
     if (listMatch) {
       const spaces = listMatch[1].replace(/\t/g, '  ').length;
-      const level = Math.floor(spaces / 2) + 1;
+      const level = sectionLevel + Math.floor(spaces / 2) + 1;
       const newNode = parseLineToNode(listMatch[2].trim());
       while (stack.length > 1 && stack[stack.length - 1].level >= level) {
         stack.pop();
@@ -126,7 +128,7 @@ export function markdownToNode(markdown: string, fallbackTitle = '导入的思�
 
     // Plain indented text fallback
     const leadingSpaces = rawLine.match(/^(\s*)/)?.[1].replace(/\t/g, '  ').length ?? 0;
-    const level = Math.floor(leadingSpaces / 2) + 1;
+    const level = sectionLevel + Math.floor(leadingSpaces / 2) + 1;
     const newNode = parseLineToNode(trimmed);
     while (stack.length > 1 && stack[stack.length - 1].level >= level) {
       stack.pop();
