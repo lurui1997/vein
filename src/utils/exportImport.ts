@@ -163,12 +163,14 @@ function parseLineToNode(raw: string): MindNode {
   }
 
   const tags: string[] = [];
-  text = text
-    .replace(/(^|\s)#([^\s#]+)/g, (_, _prefix, tag) => {
-      tags.push(tag);
-      return '';
-    })
-    .trim();
+  text = text.replace(/(^|\s)#([^\s#]+)/g, (_, prefix, tag) => {
+    tags.push(tag);
+    return prefix;
+  });
+  if (tags.length > 0) {
+    text = text.replace(/ {2,}/g, ' ');
+  }
+  text = text.trim();
 
   return {
     id: createId(),
