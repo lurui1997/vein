@@ -311,6 +311,10 @@ export function renderDocumentToSvg(
       const fontWeight =
         style.fontWeight === 'bold'
           ? 700
+          : style.fontWeight === 'medium'
+            ? 500
+            : style.fontWeight === 'normal'
+              ? 400
           : depth === 0
             ? 700
             : depth === 1
