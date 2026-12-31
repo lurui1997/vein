@@ -47,6 +47,7 @@ import {
   ShortcutsModal,
   type QuickAction,
 } from './components/Modals';
+import { isImportableDocument } from './utils/importValidation';
 
 const STORAGE_DOCS_KEY = 'vein_documents_v1';
 const STORAGE_ACTIVE_KEY = 'vein_active_doc_v1';
@@ -56,8 +57,10 @@ function loadInitialDocuments(): MindDocument[] {
     const raw = localStorage.getItem(STORAGE_DOCS_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as MindDocument[];
-      if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].root) {
-        return parsed;
+      if (Array.isArray(parsed)) {
+        // Drop stored documents that no longer have a usable tree instead of rendering them.
+        const valid = parsed.filter((doc) => isImportableDocument(doc));
+        if (valid.length > 0) return valid;
       }
     }
   } catch {
