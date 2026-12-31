@@ -8,6 +8,23 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export function isImportableDocument(value: unknown): value is MindDocument {
   if (!isRecord(value) || !isRecord(value.root)) return false;
   if (value.title != null && typeof value.title !== 'string') return false;
+  if (value.id != null && typeof value.id !== 'string') return false;
+  if (value.layout != null && !['mindmap', 'logic', 'org', 'tree'].includes(value.layout as string)) return false;
+  if (
+    value.themeId != null &&
+    !['paper', 'business', 'botanical', 'ink', 'monochrome'].includes(value.themeId as string)
+  ) {
+    return false;
+  }
+  if (value.curveStyle != null && !['tapered', 'bezier', 'orthogonal'].includes(value.curveStyle as string)) {
+    return false;
+  }
+  if (value.rainbowBranches != null && typeof value.rainbowBranches !== 'boolean') return false;
+  if (value.compactMode != null && typeof value.compactMode !== 'boolean') return false;
+  for (const field of ['createdAt', 'updatedAt']) {
+    const stamp = value[field];
+    if (stamp != null && (typeof stamp !== 'number' || !Number.isFinite(stamp))) return false;
+  }
   const pending: unknown[] = [value.root];
   while (pending.length > 0) {
     const node = pending.pop();
