@@ -7,6 +7,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 /** Validate the tree structure required to clone and render an imported backup. */
 export function isImportableDocument(value: unknown): value is MindDocument {
   if (!isRecord(value) || !isRecord(value.root)) return false;
+  if (value.title != null && typeof value.title !== 'string') return false;
   const pending: unknown[] = [value.root];
   while (pending.length > 0) {
     const node = pending.pop();
