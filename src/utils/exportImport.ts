@@ -378,6 +378,9 @@ export async function exportSvgToPng(
   filename: string,
   scale = 2
 ): Promise<void> {
+  if (!Number.isFinite(scale) || scale <= 0) {
+    throw new RangeError('PNG export scale must be a positive finite number');
+  }
   const svgBlob = new Blob([svgString], {
     type: 'image/svg+xml;charset=utf-8',
   });
