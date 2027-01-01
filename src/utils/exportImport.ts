@@ -67,7 +67,7 @@ export function nodeToMarkdown(root: MindNode): string {
 }
 
 export function markdownToNode(markdown: string, fallbackTitle = '导入的思维导图'): MindNode {
-  const rawLines = markdown.replace(/\r\n/g, '\n').split('\n');
+  const rawLines = markdown.replace(/\r\n?/g, '\n').split('\n');
   let rootTitle = fallbackTitle;
   const root: MindNode = {
     id: createId('root'),
