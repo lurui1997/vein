@@ -23,7 +23,12 @@ export function isImportableDocument(value: unknown): value is MindDocument {
   if (value.compactMode != null && typeof value.compactMode !== 'boolean') return false;
   for (const field of ['createdAt', 'updatedAt']) {
     const stamp = value[field];
-    if (stamp != null && (typeof stamp !== 'number' || !Number.isFinite(stamp))) return false;
+    if (
+      stamp != null &&
+      (typeof stamp !== 'number' || !Number.isFinite(stamp) || Math.abs(stamp) > 8.64e15)
+    ) {
+      return false;
+    }
   }
   const pending: unknown[] = [value.root];
   while (pending.length > 0) {
