@@ -120,7 +120,7 @@ export function markdownToNode(markdown: string, fallbackTitle = '导入的思�
     }
 
     // Bullet or numbered list item
-    const listMatch = rawLine.match(/^(\s*)(?:[-*+]|\d+\.)\s+(.+)$/);
+    const listMatch = rawLine.match(/^(\s*)(?:[-*+]|\d+[.)])\s+(.+)$/);
     if (listMatch) {
       const spaces = listMatch[1].replace(/\t/g, '  ').length;
       const level = sectionLevel + Math.floor(spaces / 2) + 1;
