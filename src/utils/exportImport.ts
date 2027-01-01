@@ -11,7 +11,9 @@ import { createId } from './tree';
 
 // XML 1.0 cannot represent most C0 control characters, even as character references.
 function stripInvalidXmlChars(str: string): string {
-  return str.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '');
+  return str
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
+    .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
 }
 
 function escapeXml(str: string): string {
