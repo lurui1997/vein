@@ -32,7 +32,7 @@ function escapeXmlAttribute(str: string): string {
 
 export function nodeToMarkdown(root: MindNode): string {
   const lines: string[] = [];
-  lines.push(`# ${(root.text || '未命名思维导图').replace(/\r?\n/g, ' ')}`);
+  lines.push(`# ${(root.text || '未命名思维导图').replace(/\r\n?|\n/g, ' ')}`);
   if (root.note?.trim()) {
     lines.push(`> ${root.note.trim().replace(/\r\n?/g, '\n').replace(/\n/g, '\n> ')}`);
   }
@@ -47,7 +47,7 @@ export function nodeToMarkdown(root: MindNode): string {
       node.tags && node.tags.length > 0
         ? ` ${node.tags.map((t) => `#${t}`).join(' ')}`
         : '';
-    lines.push(`${indent}- ${check}${prio}${node.text.replace(/\r?\n/g, ' ')}${tags}`);
+    lines.push(`${indent}- ${check}${prio}${node.text.replace(/\r\n?|\n/g, ' ')}${tags}`);
     if (node.note?.trim()) {
       for (const noteLine of node.note.trim().split(/\r\n?|\n/)) {
         lines.push(`${indent}  > ${noteLine}`);
